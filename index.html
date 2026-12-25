@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuligani z Reymonta Info - Serwis Kibiców Wisły Kraków</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans">
+
+    <!-- GÓRNY PASEK NAWIGACJI (BARWY WISŁY) -->
+    <header class="bg-red-700 text-white shadow-md sticky top-0 z-50 border-b-4 border-blue-900">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <a href="index.html" class="text-2xl md:text-3xl font-black tracking-tight uppercase">
+                CHULIGANI Z REYMONTA <span class="bg-white text-red-700 px-2 py-0.5 rounded text-lg">INFO</span>
+            </a>
+            <nav class="flex space-x-4 md:space-x-6 mt-2 md:mt-0 font-bold text-sm uppercase">
+                <button onclick="filtruj('Wszystkie')" class="hover:text-blue-200 transition">Wszystkie</button>
+                <button onclick="filtruj('Pierwsza Drużyna')" class="hover:text-blue-200 transition">Pierwsza Drużyna</button>
+                <button onclick="filtruj('Trybuny i Wyjazdy')" class="hover:text-blue-200 transition">Trybuny i Wyjazdy</button>
+                <button onclick="filtruj('Transfery')" class="hover:text-blue-200 transition">Transfery</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PASEK PILNE -->
+    <div id="pasek-pilne" class="bg-blue-950 text-white py-2 px-4 hidden">
+        <div class="max-w-6xl mx-auto flex items-center space-x-3 text-sm md:text-base">
+            <span class="bg-red-600 text-white font-black px-2 py-0.5 text-xs uppercase animate-pulse">PILNE Z R22</span>
+            <a id="link-pilne" href="#" class="font-bold hover:underline truncate"></a>
+        </div>
+    </div>
+
+    <!-- GŁÓWNA TREŚĆ STRONY -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <!-- GŁÓWNY NEWS (HERO) -->
+        <section id="hero-sekcja" class="mb-10"></section>
+
+        <!-- NAGŁÓWEK SEKCJI -->
+        <div class="flex items-center justify-between border-b-2 border-red-700 pb-2 mb-6">
+            <h2 id="tytul-sekcji" class="text-2xl font-black uppercase text-gray-800">Najnowsze wiadomości</h2>
+        </div>
+
+        <!-- SIATKA POZOSTAŁYCH ARTYKUŁÓW -->
+        <section id="siatka-artykulow" class="grid grid-cols-1 md:grid-cols-3 gap-6"></section>
+    </main>
+
+    <!-- STOPKA -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12 border-t-4 border-red-700">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-white font-bold text-lg uppercase mb-2">Chuligani z Reymonta Info</p>
+            <p class="text-sm">Niezależny serwis informacyjny sympatyków Białej Gwiazdy. Reymonta 22, Kraków.</p>
+        </div>
+    </footer>
+
+    <!-- PODPIĘCIE BAZY ARTYKUŁÓW -->
+    <script src="baza.js"></script>
+    <script>
+        function zaladujStrone(kategoria = 'Wszystkie') {
+            if (typeof artykuly === 'undefined' || artykuly.length === 0) return;
+
+            // Pasek pilne
+            const pilny = artykuly.find(a => a.czyPilne);
+            if (pilny) {
+                document.getElementById('pasek-pilne').classList.remove('hidden');
+                const linkPilne = document.getElementById('link-pilne');
+                linkPilne.textContent = pilny.tytul;
+                linkPilne.href = `artykul.html?id=${pilny.id}`;
+            }
+
+            const filtrowane = kategoria === 'Wszystkie' 
+                ? artykuly 
+                : artykuly.filter(a => a.kategoria === kategoria);
+
+            document.getElementById('tytul-sekcji').textContent = kategoria === 'Wszystkie' ? 'Najnowsze z R22' : kategoria;
+
+            // Główny news (pierwszy z listy)
+            const hero = filtrowane[0];
+            const heroKontener = document.getElementById('hero-sekcja');
+            if (hero) {
+                heroKontener.innerHTML = `
+                    <a href="artykul.html?id=${hero.id}" class="block bg-white rounded-lg shadow-lg overflow-hidden group md:flex">
+                        <div class="md:w-3/5 overflow-hidden">
+                            <img src="${hero.zdjecie}" alt="${hero.tytul}" class="w-full h-72 md:h-96 object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <div class="md:w-2/5 p-6 md:p-8 flex flex-col justify-center">
+                            <span class="inline-block bg-red-700 text-white text-xs font-bold px-2 py-1 uppercase rounded w-max mb-3">${hero.kategoria}</span>
+                            <h1 class="text-2xl md:text-3xl font-black text-gray-900 group-hover:text-red-700 transition mb-4 leading-tight">${hero.tytul}</h1>
+                            <p class="text-gray-600 text-sm md:text-base mb-4 line-clamp-3">${hero.lead}</p>
+                            <span class="text-xs text-gray-400 font-semibold">${hero.data}</span>
+                        </div>
+                    </a>
+                `;
+            }
+
+            // Reszta artykułów w siatce
+            const siatka = document.getElementById('siatka-artykulow');
+            siatka.innerHTML = '';
+            filtrowane.slice(1).forEach(art => {
+                siatka.innerHTML += `
+                    <a href="artykul.html?id=${art.id}" class="bg-white rounded-lg shadow hover:shadow-xl transition overflow-hidden flex flex-col group">
+                        <div class="overflow-hidden h-48">
+                            <img src="${art.zdjecie}" alt="${art.tytul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-red-700 uppercase">${art.kategoria}</span>
+                                <h3 class="text-lg font-bold text-gray-900 group-hover:text-red-700 transition mt-1 mb-2 leading-snug">${art.tytul}</h3>
+                                <p class="text-gray-600 text-sm line-clamp-2">${art.lead}</p>
+                            </div>
+                            <span class="text-xs text-gray-400 mt-4 block">${art.data}</span>
+                        </div>
+                    </a>
+                `;
+            });
+        }
+
+        function filtruj(kat) {
+            zaladujStrone(kat);
+        }
+
+        zaladujStrone();
+    </script>
+</body>
+</html>

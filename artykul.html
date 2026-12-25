@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artykuł - Chuligani z Reymonta Info</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans">
+
+    <!-- GÓRNY PASEK NAWIGACJI -->
+    <header class="bg-red-700 text-white shadow-md sticky top-0 z-50 border-b-4 border-blue-900">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-xl md:text-3xl font-black tracking-tight uppercase">
+                CHULIGANI Z REYMONTA <span class="bg-white text-red-700 px-2 py-0.5 rounded text-base md:text-lg">INFO</span>
+            </a>
+            <a href="index.html" class="bg-blue-950 hover:bg-blue-900 text-white text-xs md:text-sm font-bold px-4 py-2 rounded uppercase transition">
+                ← Strona główna
+            </a>
+        </div>
+    </header>
+
+    <!-- TREŚĆ ARTYKUŁU -->
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- LEWA KOLUMNA (ARTYKUŁ) -->
+        <article id="kontener-artykulu" class="lg:col-span-2 bg-white p-6 md:p-10 rounded-lg shadow-md">
+            <p class="text-gray-500">Ładowanie artykułu...</p>
+        </article>
+
+        <!-- PRAWA KOLUMNA (INNE NEWSY) -->
+        <aside class="space-y-6">
+            <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-red-700">
+                <h3 class="text-lg font-black uppercase text-gray-800 mb-4 border-b pb-2">Czytaj także</h3>
+                <div id="polecane-lista" class="space-y-4"></div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- STOPKA -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-12 border-t-4 border-red-700">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-white font-bold text-lg uppercase mb-2">Chuligani z Reymonta Info</p>
+            <p class="text-sm">Niezależny serwis informacyjny sympatyków Białej Gwiazdy. Reymonta 22, Kraków.</p>
+        </div>
+    </footer>
+
+    <script src="baza.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get('id'));
+
+        if (typeof artykuly !== 'undefined') {
+            const art = artykuly.find(a => a.id === id) || artykuly[0];
+            document.title = `${art.tytul} - Chuligani z Reymonta Info`;
+
+            document.getElementById('kontener-artykulu').innerHTML = `
+                <span class="inline-block bg-red-700 text-white text-xs font-bold px-2.5 py-1 uppercase rounded mb-3">${art.kategoria}</span>
+                <h1 class="text-2xl md:text-4xl font-black text-gray-900 leading-tight mb-4">${art.tytul}</h1>
+                <div class="text-xs text-gray-400 font-semibold mb-6 pb-4 border-b">Opublikowano: ${art.data} | Redakcja R22</div>
+                <img src="${art.zdjecie}" alt="${art.tytul}" class="w-full h-64 md:h-96 object-cover rounded-lg mb-6 shadow">
+                <p class="text-lg md:text-xl font-bold text-gray-800 mb-6 leading-relaxed">${art.lead}</p>
+                <div class="prose max-w-none text-gray-700 space-y-4 text-base md:text-lg leading-relaxed">
+                    ${art.tresc}
+                </div>
+            `;
+
+            // Polecane w pasku bocznym
+            const polecane = artykuly.filter(a => a.id !== art.id).slice(0, 4);
+            const lista = document.getElementById('polecane-lista');
+            polecane.forEach(p => {
+                lista.innerHTML += `
+                    <a href="artykul.html?id=${p.id}" class="block group border-b pb-3 last:border-b-0">
+                        <span class="text-xs font-bold text-red-700 uppercase">${p.kategoria}</span>
+                        <h4 class="font-bold text-gray-900 group-hover:text-red-700 transition text-sm mt-1">${p.tytul}</h4>
+                    </a>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
