@@ -42,13 +42,14 @@ const artykuly = [
       <h2>Własne zdjęcia na stronę</h2>
       <p>Pamiętaj, że w każdej chwili możesz podmienić linki w polu <b>zdjecie</b> na własne fotografie z trybun lub murawy – wystarczy wrzucić zdjęcie np. na darmowy hosting obrazków (np. Postimages) i wkleić bezpośredni link zakończony na .jpg lub .png.</p>
     `
-  }
+  },
   {
   id:4,
    tytul: "Moje Podsumowanie roku 2026",
     kategoria: "Pierwsza Drużyna",
     data: "26 grudnia 2026, 13:00",
     czyPilne: false,
+    zdjęcie:"https://blog.etoto.pl/wp-content/uploads/2026/09/wisla-krakow.webp",
     lead: "Krótkie podsumowanie roku 2026 z perspektywy wisły kraków .",
     tresc: `
 <p>Rok 2026 był dla wisły kraków i jej kibiców przełomowym rokiem pod względem marketingowym i sportowym.</p>
