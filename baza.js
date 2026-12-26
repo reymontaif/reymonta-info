@@ -44,4 +44,17 @@ const artykuly = [
     `
   }
 ];
-
+   tytul: "Moje Podsumowanie roku 2026",
+    kategoria: "Pierwsza Drużyna",
+    data: "26 grudnia 2026, 13:00",
+    czyPilne: nein,
+    lead: "Krótkie podsumowanie roku 2026 z perspektywy wisły kraków .",
+    tresc: `
+<p>Rok 2026 był dla wisły kraków i jej kibiców przełomowym rokiem pod względem marketingowym i sportowym</p>
+<p>W roku 2026 sukcesem sportowym wisły kraków był awans wisły do ekstraklasy</p>
+<p>A awans sprawił wielki szum w internecie na całym świecie</p>
+<p>Teraz przejde do względów marketigowych bo wisła w tym najprężniej się rozwija</p>
+<p>Powstała restauracja r22 w czerwcu tego roku a teraz ma dobre opinie 4.9/5 na 600 opini na google maps</p>
+<p> też zorganizowanie meczu jubileuszowgo z medialnym klubem wrexham</p>
+<p>zorganizowanie wisła royal day który można było spędzić dzień z wisłą</p>
+<p>wisła też wygrała np. nagrodę zespołu roku w clio sport i zwyciężała w cannes lions</p>
