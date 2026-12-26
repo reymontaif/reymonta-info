@@ -59,6 +59,6 @@ const artykuly = [
 <p>Powstała restauracja r22 w czerwcu tego roku a teraz ma dobre opinie 4.9/5 na 600 opini na google maps.</p>
 <p> też zorganizowanie meczu jubileuszowgo z medialnym klubem wrexham.</p>
 <p>zorganizowanie wisła royal day który można było spędzić dzień z wisłą.</p>
-<p>wisła też wygrała np. nagrodę zespołu roku w clio sport i zwyciężała w cannes lions.</p>
+<p>wisła też wygrała np. nagrodę zespołu roku w clio sport i zwyciężała w cannes lions.</p>`
 }
 ];
